@@ -1,0 +1,61 @@
+MedMNIST BreastMNIST
+
+The tech we used
+- Python: The language we use to talk to the  model.
+- PyTorch: Teaches the  model how to learn from pictures.
+- Torchvision: Helps with picture tricks like flipping and turning.
+- MedMNIST: The big box of medical pictures (we used BreastMNIST).
+- scikit-learn: Keeps score for us (accuracy, AUC).
+- Our files:
+  - train.py: Teaches the  model.
+  - eval.py: Tests the  model and writes down scores.
+  - models/simple_cnn.py: The  model’s brain that looks at pictures (a small CNN).
+
+How does training work?
+- We show the model many pictures with answers.
+- The  model guesses, we tell it how wrong it is (loss), and it gets a tiny bit smarter.
+- We do this again and again. One full pass over all pictures is called an epoch.
+- We use groups of pictures at once (batch size), so it learns faster.
+
+Helpful tricks we used
+- Augmentation: We flip and rotate pictures a little, so the model doesn’t get confused by small changes.
+- Class weights: If "bad" pictures are rare, we give them more importance so the model pays attention.
+- Best-by-AUC: For yes/no (binary) problems, we pick the best  model brain using AUC because it’s better at judging yes vs no.
+
+Simple Explanation
+- Accuracy: Out of 100 questions, how many did the  model get right?
+  - Example: 80% accuracy means 80 right answers and 20 wrong.
+- AUC (Area Under the Curve): How well the  model separates "bad" vs "not bad" across many cutoffs.
+  - Think of sorting marbles into two bowls. If AUC = 1.0, perfect sorting. If AUC = 0.5, it’s just guessing.
+- Loss: A number that tells how wrong the  model’s guesses are. Smaller loss is better.
+- Learning rate: How big the  model’s learning steps are. Too big and it trips; too small and it learns too slowly.
+- Epoch: One full lap through all training pictures.
+- Batch size: How many pictures we show at once while learning.
+- Checkpoint: A saved copy of the  model’s brain so we can reuse the best one later.
+- Class imbalance: When one type of picture shows up less. Class weights help keep things fair.
+
+What actually happened (our results)
+- First quick try (only 3 epochs, simple setup):
+  - Test accuracy ≈ 0.269 (bad — many wrong answers)
+  - Test AUC ≈ 0.684 (still not good)
+- After improvements (augmentation, class weights, pick best by AUC) and 10 epochs:
+  - Validation accuracy ≈ 0.885
+  - Validation AUC ≈ 0.915
+  - Test accuracy ≈ 0.827
+  - Test AUC ≈ 0.850
+
+Where are the saved models?
+- Best one: runs\\breastmnist\\best.pt
+- Latest one: runs\\breastmnist\\latest.pt
+
+How to run this yourself
+- Train (teach the  model):
+  python train.py --dataset breastmnist --epochs 10 --batch-size 64 --lr 1e-3
+- Test (see how smart it is):
+  python eval.py --dataset breastmnist --batch-size 64 --weights runs\\breastmnist\\best.pt
+
+Extra ideas to make it even smarter
+- Train longer (30–50 epochs).
+- Add a little regularization (weight decay) or use AdamW.
+- Try stronger brains (like a small ResNet).
+- Keep augmentation gentle so pictures don’t become unrealistic.

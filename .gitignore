@@ -1,0 +1,37 @@
+# Python and project-specific ignores
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pkl
+
+# Virtual environments
+.env
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Data and artifacts
+runs/
+*.pt
+*.pth
+*.onnx
+
+# MedMNIST / Kaggle secrets
+kaggle.json
+
+# Datasets
+data/
+datasets/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs
+logs/
+*.log
